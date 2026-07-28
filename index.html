@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veer & Mishti — One Month</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#151009;
+    --espresso:#3b271f;
+    --paper:#efe6d8;
+    --paper-dim:#e4d8c4;
+    --ember:#c1443b;
+    --blush:#e7b7ae;
+    --gold:#b8933f;
+    --line: rgba(21,16,9,0.18);
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--espresso);
+    opacity:0.75;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding: 6vh 6vw 7vh;
+    color:var(--paper);
+    overflow:hidden;
+  }
+  .hero img{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position: 50% 22%;
+    filter: saturate(0.92);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(21,16,9,0.15) 0%, rgba(21,16,9,0.15) 35%, rgba(21,16,9,0.88) 100%),
+      linear-gradient(90deg, rgba(21,16,9,0.55) 0%, rgba(21,16,9,0.05) 45%);
+  }
+  .hero-content{ position:relative; z-index:2; max-width:780px; }
+  .hero .eyebrow{ color:var(--blush); opacity:0.95; }
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-optical-sizing:auto;
+    font-weight:500;
+    font-size: clamp(2.6rem, 7.5vw, 5.6rem);
+    line-height:0.98;
+    margin: 0.5rem 0 0.9rem;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--blush);
+  }
+  .hero p.sub{
+    font-family:'Inter', sans-serif;
+    font-weight:300;
+    font-size:1.02rem;
+    max-width:46ch;
+    line-height:1.6;
+    color:rgba(239,230,216,0.88);
+  }
+  .hero-meter{
+    margin-top:2.4rem;
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    color:var(--paper);
+    opacity:0.9;
+  }
+  .hero-meter .bar{
+    position:relative;
+    width:min(320px, 40vw);
+    height:2px;
+    background:rgba(239,230,216,0.28);
+  }
+  .hero-meter .bar span{
+    position:absolute; left:0; top:0; bottom:0;
+    width:0%;
+    background:var(--ember);
+    animation: fillbar 1.6s 0.4s ease-out forwards;
+  }
+  @keyframes fillbar{ to{ width:100%; } }
+
+  .scroll-cue{
+    position:absolute; right:6vw; bottom:6vh; z-index:2;
+    writing-mode: vertical-rl;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.65rem; letter-spacing:0.2em;
+    color:rgba(239,230,216,0.7);
+    text-transform:uppercase;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 8rem 6vw; }
+  .section-head{ max-width:640px; margin-bottom:3.5rem; }
+  .section-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(1.8rem, 3.4vw, 2.6rem);
+    margin:0.4rem 0 0;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  .section-head h2 em{ font-style:italic; color:var(--ember); font-weight:400; }
+
+  /* ---------- THE ORDER (timeline as receipt tickets) ---------- */
+  .order{ background:var(--ink); color:var(--paper); }
+  .order .section-head .eyebrow{ color:var(--blush); }
+  .order .section-head h2{ color:var(--paper); }
+  .order .section-head p{
+    font-family:'Inter',sans-serif; font-weight:300; color:rgba(239,230,216,0.7);
+    margin-top:0.8rem; line-height:1.6; max-width:52ch;
+  }
+
+  .tickets{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:2.2rem;
+  }
+  .ticket{
+    background:var(--paper);
+    color:var(--ink);
+    position:relative;
+    padding:1.8rem 1.6rem 2.1rem;
+    border-radius:2px;
+    box-shadow: 0 20px 40px -20px rgba(0,0,0,0.55);
+    transform: rotate(var(--tilt, 0deg));
+  }
+  .ticket:nth-child(1){ --tilt: -1.4deg; }
+  .ticket:nth-child(2){ --tilt: 0.9deg; }
+  .ticket:nth-child(3){ --tilt: -0.6deg; }
+  .ticket::before, .ticket::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; height:14px;
+    background:
+      radial-gradient(circle at 10px 50%, transparent 7px, var(--ink) 7.5px) ,
+      radial-gradient(circle at 10px 50%, transparent 7px, var(--ink) 7.5px);
+    background-size: 20px 100%;
+    background-repeat: repeat-x;
+  }
+  .ticket::before{ top:-1px; transform: translateY(-50%); }
+  .ticket::after{ bottom:-1px; transform: translateY(50%); }
+
+  .ticket-no{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.15em;
+    color:var(--espresso);
+    opacity:0.8;
+    display:flex; justify-content:space-between;
+    border-bottom:1px dashed var(--line);
+    padding-bottom:0.7rem;
+    margin-bottom:0.9rem;
+  }
+  .ticket-photo{
+    width:100%;
+    aspect-ratio: 4/5;
+    object-fit:cover;
+    filter: sepia(0.14) saturate(0.95);
+    margin-bottom:1rem;
+    border-radius:1px;
+  }
+  .ticket-photo.placeholder{
+    display:flex; align-items:center; justify-content:center;
+    background:
+      repeating-linear-gradient(135deg, var(--paper-dim), var(--paper-dim) 8px, var(--paper) 8px, var(--paper) 16px);
+    color:var(--espresso);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.62rem;
+    letter-spacing:0.14em;
+    text-align:center;
+    padding:1rem;
+    text-transform:uppercase;
+    border:1px solid var(--line);
+  }
+  .ticket h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:1.3rem;
+    margin: 0 0 0.5rem;
+  }
+  .ticket p{
+    font-size:0.9rem;
+    line-height:1.55;
+    color:var(--espresso);
+    margin:0 0 1rem;
+  }
+  .ticket .stamp{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.65rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ember);
+    border:1px solid var(--ember);
+    display:inline-block;
+    padding:0.25rem 0.6rem;
+    transform: rotate(-3deg);
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery{ background:var(--paper); }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 12vw;
+    gap:1.4rem;
+    align-items:stretch;
+  }
+  .gallery-grid figure{ margin:0; overflow:hidden; }
+  .gallery-grid img{
+    width:100%; height:100%; display:block;
+    object-fit:cover;
+    filter: saturate(0.95);
+  }
+  .gallery-grid figcaption{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    color:var(--espresso);
+    opacity:0.75;
+    margin-top:0.6rem;
+    text-transform:uppercase;
+  }
+  .g-tall{ grid-column: span 3; grid-row: span 2; }
+  .g-wide{ grid-column: span 3; grid-row: span 1; }
+  .g-square{ grid-column: span 2; grid-row: span 1; }
+  .gallery-note{
+    grid-column: span 2; grid-row: span 1;
+    align-self:stretch;
+    display:flex; align-items:center;
+    padding: 1.4rem;
+    border-left: 1px solid var(--line);
+    background: var(--paper-dim);
+  }
+  .gallery-note p{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:1.1rem;
+    line-height:1.5;
+    color:var(--espresso);
+    margin:0;
+  }
+
+  /* ---------- LOVE NOTE ---------- */
+  .note{
+    background: var(--espresso);
+    color: var(--paper);
+    position:relative;
+  }
+  .note-inner{ max-width:680px; margin:0 auto; text-align:left; }
+  .note .eyebrow{ color:var(--blush); }
+  .note h2{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(1.6rem, 3.2vw, 2.3rem);
+    line-height:1.5;
+    margin: 1rem 0 2rem;
+    color:var(--paper);
+  }
+  .note .sign{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.1em;
+    color:var(--blush);
+    text-transform:uppercase;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);
+    color: rgba(239,230,216,0.55);
+    padding: 3rem 6vw;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+  }
+  footer .heart{ color:var(--ember); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    section{ padding: 5rem 6vw; }
+    .tickets{ grid-template-columns:1fr; }
+    .ticket{ transform:none !important; }
+    .gallery-grid{ grid-template-columns:1fr; }
+    .gallery-note{ border-left:none; border-top:1px solid var(--line); padding:1.5rem 0 0; }
+    .scroll-cue{ display:none; }
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--ember);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="images/the-set-kiss.jpeg" alt="Veer and Mishti at the themed set, Mishti kissing Veer's cheek">
+  <div class="hero-content">
+    <p class="eyebrow">Veer × Mishti</p>
+    <h1>One month<br><em>of tira mishu.</em></h1>
+    <p class="sub">A running tab, kept since a Starbucks counter with no photographic evidence and one very good decision on the 30th of June.</p>
+    <div class="hero-meter">
+      <span>27 JUN</span>
+      <div class="bar"><span></span></div>
+      <span>27 JUL — STILL RUNNING</span>
+    </div>
+  </div>
+  <div class="scroll-cue">scroll — the receipt</div>
+</header>
+
+<section class="order" id="order">
+  <div class="section-head">
+    <p class="eyebrow">Itemized</p>
+    <h2>The <em>order</em>, so far.</h2>
+    <p>Every good thing started with a coffee order neither of us has the receipt for. Here's what we've rung up since.</p>
+  </div>
+
+  <div class="tickets">
+    <div class="ticket">
+      <div class="ticket-no"><span>NO. 001</span><span>UNDATED → 27.07</span></div>
+      <img class="ticket-photo" src="images/starbucks-revisit.jpeg" alt="Veer and Mishti at Starbucks, a month later, with a frappuccino and a heart filter">
+      <h3>Starbucks, no receipt</h3>
+      <p>Where it actually started — no pictures, no plan, no proof. So a month in, we went back to the counter and got the receipt this time.</p>
+      <span class="stamp">Origin</span>
+    </div>
+
+    <div class="ticket">
+      <div class="ticket-no"><span>NO. 002</span><span>27.06.2026</span></div>
+      <div class="ticket-photo placeholder">Unofficial —<br>the ask</div>
+      <h3>The unofficial ask</h3>
+      <p>Asked her out — unofficially. Nothing stamped yet, nothing announced. Just the two of us knowing something had started.</p>
+      <span class="stamp">Pending</span>
+    </div>
+
+    <div class="ticket">
+      <div class="ticket-no"><span>NO. 003</span><span>30.06.2026</span></div>
+      <img class="ticket-photo" src="images/the-set-kiss.jpeg" alt="Veer and Mishti at a friend's themed set on their first official date">
+      <h3>Made it official</h3>
+      <p>A friend's themed set turned into our first real date. Loud room, red lights, and somehow the quietest, clearest yes.</p>
+      <span class="stamp">Confirmed</span>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="section-head">
+    <p class="eyebrow">Proof of Purchase</p>
+    <h2>Some <em>evidence</em>, finally.</h2>
+  </div>
+  <div class="gallery-grid">
+    <figure class="g-tall">
+      <img src="images/hallway-hug.jpeg" alt="Veer hugging Mishti from behind in a hallway">
+    </figure>
+    <figure class="g-square">
+      <img src="images/starbucks-era.jpeg" alt="Veer and Mishti smiling close together, early days">
+    </figure>
+    <figure class="g-square">
+      <img src="images/tongue-out.jpeg" alt="Mishti sticking her tongue out next to Veer">
+    </figure>
+    <div class="gallery-note">
+      <p>"still not over how you looked back at the counter that day — should've bought you a second coffee just to keep the conversation going."</p>
+    </div>
+    <figure class="g-wide">
+      <img src="images/central-perk.jpeg" alt="Veer and Mishti at the Central Perk themed cafe">
+      <figcaption>Turns out we can't stay away from coffee shops</figcaption>
+    </figure>
+    <figure class="g-square">
+      <img src="images/cozy-plush.jpeg" alt="Veer and Mishti at home with a penguin plush toy">
+    </figure>
+    <figure class="g-square">
+      <img src="images/quiet-moment.jpeg" alt="Veer and Mishti, a quiet moment together">
+    </figure>
+  </div>
+</section>
+
+<section class="note" id="note">
+  <div class="note-inner">
+    <p class="eyebrow">Closing statement</p>
+    <h2>One month in, and you're still the best decision I made at a coffee counter. Here's to unofficial asks, official yeses, and every ordinary hallway in between — mishu.</h2>
+    <p class="sign">— Veer</p>
+  </div>
+</section>
+
+<footer>
+  <span>Est. 27.06.2026</span>
+  <span>Veer <span class="heart">♥</span> Mishti</span>
+</footer>
+
+</body>
+</html>
